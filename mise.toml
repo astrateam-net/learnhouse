@@ -24,7 +24,7 @@ uv = "0.10.7"
 actionlint = "1.7.12"
 "aqua:grafana/flint" = "0.22.15"
 "aqua:owenlamont/ryl" = "0.30.0"
-hadolint = "2.15.1"
+hadolint = "2.17.0"
 # Upstream's api-lint pin; runs only on the files the series and overlay touch.
 ruff = "0.15.9"
 rumdl = "v0.3.4"
