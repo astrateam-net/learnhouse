@@ -65,7 +65,7 @@ Index: b/lib/learnhouse/apps/api/src/router.py
 ===================================================================
 --- a/lib/learnhouse/apps/api/src/router.py
 +++ b/lib/learnhouse/apps/api/src/router.py
-@@ -48,7 +48,7 @@ from src.routers import learner_notes as
+@@ -49,7 +49,7 @@ from src.routers import learner_notes as
  from src.routers.courses import translations as course_translations_router_module
  from src.routers.podcasts import podcasts as podcasts_router_module
  from src.routers.podcasts import episodes as episodes_router_module
@@ -74,7 +74,7 @@ Index: b/lib/learnhouse/apps/api/src/router.py
  from src.core.deployment_mode import get_deployment_mode
  from src.services.dev.dev import isDevModeEnabledOrRaise
  from src.routers.utils import router as utils_router
-@@ -495,6 +495,12 @@ v1_router.include_router(
+@@ -501,6 +501,12 @@ v1_router.include_router(
      dependencies=[Depends(get_non_api_token_user)],
  )
  
@@ -131,9 +131,9 @@ Index: b/lib/learnhouse/docs/content/enterprise/sso/index.mdx
  SSO lets members sign in to your organization through your company's identity provider. They use their work credentials and do not need a LearnHouse password.
  
  <Callout>
--SSO needs the Enterprise plan on LearnHouse Cloud, or the [Enterprise Edition](/enterprise) when self-hosted.
-+SSO needs the Enterprise plan on LearnHouse Cloud. Self-hosted community builds include it.
- <PlanCta plan="Enterprise" />
+-SSO needs the Business or Enterprise plan on LearnHouse Cloud, or the [Enterprise Edition](/enterprise) when self-hosted.
++SSO needs the Business or Enterprise plan on LearnHouse Cloud. Self-hosted community builds include it.
+ <PlanCta plan="Business" />
  </Callout>
  
 @@ -61,13 +61,13 @@ With **Auto-provision Users** on, a memb
@@ -168,7 +168,7 @@ Index: b/lib/learnhouse/packages/sdk/openapi.json
 ===================================================================
 --- a/lib/learnhouse/packages/sdk/openapi.json
 +++ b/lib/learnhouse/packages/sdk/openapi.json
-@@ -38623,6 +38623,594 @@
+@@ -39062,6 +39062,594 @@
          }
        }
      },
@@ -763,7 +763,7 @@ Index: b/lib/learnhouse/packages/sdk/openapi.json
      "/api/v1/tools": {
        "get": {
          "tags": [
-@@ -75528,6 +76116,301 @@
+@@ -76355,6 +76943,301 @@
          "type": "object",
          "title": "RulesBody"
        },
@@ -1069,7 +1069,7 @@ Index: b/lib/learnhouse/packages/sdk/src/generated/schema.ts
 ===================================================================
 --- a/lib/learnhouse/packages/sdk/src/generated/schema.ts
 +++ b/lib/learnhouse/packages/sdk/src/generated/schema.ts
-@@ -11522,6 +11522,138 @@ export interface paths {
+@@ -11634,6 +11634,138 @@ export interface paths {
          patch?: never;
          trace?: never;
      };
@@ -1208,7 +1208,7 @@ Index: b/lib/learnhouse/packages/sdk/src/generated/schema.ts
      "/api/v1/tools": {
          parameters: {
              query?: never;
-@@ -25524,6 +25656,135 @@ export interface components {
+@@ -25821,6 +25953,135 @@ export interface components {
              usergroup_id?: number | null;
          };
          /**
@@ -1344,7 +1344,7 @@ Index: b/lib/learnhouse/packages/sdk/src/generated/schema.ts
           * SaveActivityContentRequest
           * @description Request to save AI-generated content to an activity
           */
-@@ -60111,6 +60372,482 @@ export interface operations {
+@@ -60806,6 +61067,482 @@ export interface operations {
                  headers: {
                      [name: string]: unknown;
                  };
@@ -1884,12 +1884,12 @@ Index: b/lib/learnhouse/apps/web/services/plans/plans.ts
 ===================================================================
 --- a/lib/learnhouse/apps/web/services/plans/plans.ts
 +++ b/lib/learnhouse/apps/web/services/plans/plans.ts
-@@ -23,7 +23,7 @@ export type PlanLevel = 'free' | 'person
- export const PLAN_HIERARCHY: PlanLevel[] = ['free', 'personal', 'personal-family', 'standard', 'pro', 'business', 'enterprise']
- 
+@@ -25,7 +25,7 @@ export const PLAN_HIERARCHY: PlanLevel[]
  // Features blocked in OSS mode; they require EE or SaaS/enterprise plan
--const OSS_BLOCKED_FEATURES = new Set(['sso', 'audit_logs', 'payments', 'analytics_advanced', 'scorm', 'lti', 'xapi', 'live_sessions', 'scim', 'required_training', 'newsletter'])
-+const OSS_BLOCKED_FEATURES = new Set(['audit_logs', 'payments', 'analytics_advanced', 'scorm', 'lti', 'xapi', 'live_sessions', 'scim', 'required_training', 'newsletter'])
+ // (mirrors OSS_BLOCKED_FEATURES in the API's core/deployment_mode.py). Custom
+ // domains only route in multi tenancy (EE); OSS is always single tenancy.
+-const OSS_BLOCKED_FEATURES = new Set(['sso', 'audit_logs', 'payments', 'analytics', 'analytics_advanced', 'scorm', 'lti', 'xapi', 'live_sessions', 'scim', 'required_training', 'newsletter', 'custom_domains'])
++const OSS_BLOCKED_FEATURES = new Set(['audit_logs', 'payments', 'analytics', 'analytics_advanced', 'scorm', 'lti', 'xapi', 'live_sessions', 'scim', 'required_training', 'newsletter', 'custom_domains'])
  
  /**
   * Check if the current plan meets or exceeds the required plan level.
@@ -1897,17 +1897,17 @@ Index: b/lib/learnhouse/apps/api/src/tests/security/test_feature_resolve.py
 ===================================================================
 --- a/lib/learnhouse/apps/api/src/tests/security/test_feature_resolve.py
 +++ b/lib/learnhouse/apps/api/src/tests/security/test_feature_resolve.py
-@@ -219,7 +219,8 @@ class TestFeatureResolve:
+@@ -221,7 +221,8 @@ class TestFeatureResolve:
              ee_disabled = resolve_feature("analytics", config, org_id=0)
  
          with patch("src.security.features_utils.resolve.get_deployment_mode", return_value="oss"):
 -            oss_blocked = resolve_feature("sso", config, org_id=0)
 +            oss_blocked = resolve_feature("scorm", config, org_id=0)
 +            oss_sso = resolve_feature("sso", config, org_id=0)
-             oss_allowed = resolve_feature("analytics", config_allowed, org_id=0)
+             oss_allowed = resolve_feature("communities", config_allowed, org_id=0)
  
          # EE: available (everything is), but the admin toggle still turned it off.
-@@ -240,6 +241,8 @@ class TestFeatureResolve:
+@@ -242,6 +243,8 @@ class TestFeatureResolve:
              "disabled_by": None,
              "upgrade_plan": "enterprise",
          }

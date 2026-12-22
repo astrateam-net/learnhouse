@@ -22,7 +22,7 @@ Index: b/lib/learnhouse/apps/web/components/Objects/Activities/Video/Video.tsx
 ===================================================================
 --- a/lib/learnhouse/apps/web/components/Objects/Activities/Video/Video.tsx
 +++ b/lib/learnhouse/apps/web/components/Objects/Activities/Video/Video.tsx
-@@ -62,7 +62,7 @@ interface VideoActivityProps {
+@@ -65,7 +65,7 @@ interface VideoActivityProps {
      content: {
        filename?: string
        uri?: string

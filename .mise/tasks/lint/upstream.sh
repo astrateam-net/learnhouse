@@ -33,7 +33,7 @@ main() {
     # shellcheck disable=SC2086  # one argument per file
     (cd lib/learnhouse/apps/web && bun run lint:strict --no-error-on-unmatched-pattern $web_js)
     echo "type check (web-lint.yaml typecheck)"
-    (cd lib/learnhouse/apps/web && bunx next typegen > /dev/null && bunx tsc --noEmit)
+    (cd lib/learnhouse/apps/web && bunx next typegen > /dev/null && bun run typecheck)
   fi
 
   if [ -n "$api_py" ]; then
