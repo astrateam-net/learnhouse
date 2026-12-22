@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "LearnHouse version the submodule carries, e.g. 1.4.5 (apps/web/package.json)"
+        description: "LearnHouse version the submodule carries, e.g. 2.0.1 (apps/web/package.json)"
         type: string
         required: true
       patch:

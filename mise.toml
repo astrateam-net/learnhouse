@@ -10,11 +10,11 @@ lockfile = true
 [tools]
 bats = "1.14.0"
 # Upstream's toolchain: the Dockerfile's bun stages and uv copy, the runtime's node.
-bun = "1.4.4"
+bun = "1.4.5"
 container-structure-test = "1.22.1"
 hk = "2.13.0"
 jq = "1.8.2"
-node = "26.13.1"
+node = "26.15.0"
 pkl = "0.33.0"
 # Upstream's runtime image (python:3.14.7); apps/api pins requires-python to it.
 python = "3.14.7"

@@ -34,8 +34,8 @@ The order is always `quilt push -a` → `mise run overlay` → build or test; `m
 | Upstream's PR gates on what we touch (ruff, strict ESLint, tsc, SDK schema) | `mise run lint:upstream` |
 | Lint our own files | `mise run lint` |
 | Everything that gates a push | `mise run check` |
-| Build the image and run `tests.yaml` | `mise run build [patch]` — tags `learnhouse:4.5.<patch>` |
-| Publish `ghcr.io/astrateam-net/learnhouse:4.5.N` | dispatch `Draft release` with `version` (upstream's, e.g. `1.4.5`) and `patch` = N, then publish the draft; a published tag is never overwritten |
+| Build the image and run `tests.yaml` | `mise run build [patch]` — tags `learnhouse:2.0.1-r<patch>` |
+| Publish `ghcr.io/astrateam-net/learnhouse:2.0.1-rN` | dispatch `Draft release` with `version` (upstream's, e.g. `2.0.1`) and `patch` = N, then publish the draft; a published tag is never overwritten |
 
 `test:unit` and `lint:upstream` need upstream's dependencies, once per checkout:
 `(cd lib/learnhouse/apps/web && bun install --frozen-lockfile)` and

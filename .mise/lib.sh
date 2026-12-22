@@ -17,13 +17,11 @@ learnhouse_version() {
   jq -r .version lib/learnhouse/apps/web/package.json
 }
 
-# LearnHouse 1.4.5 releases as 4.5.N: the major is dropped and the last slot is ours ($1), so one
+# LearnHouse 2.0.1 releases as 2.0.1-rN: upstream's version plus our revision ($1), so one
 # upstream version can carry several releases of the series.
 # Not `git describe`: actions/checkout fetches submodules shallow and untagged.
 our_version() {
-  local version
-  version="$(learnhouse_version)"
-  echo "${version#*.}.${1:-0}"
+  echo "$(learnhouse_version)-r${1:-0}"
 }
 
 learnhouse_commit() {

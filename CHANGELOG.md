@@ -5,17 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Versions mirror the LearnHouse version they carry. LearnHouse's major says
-nothing yet, so we drop it and keep the two components that move: LearnHouse
-`1.4.5` ships as `4.5.0`. The last slot is ours, so `4.5.1` is the same
-LearnHouse version with a changed patch series or a newer upstream commit. To
-read the LearnHouse version off ours, take the first two fields and put `1.` in
-front.
+Versions carry the LearnHouse version plus our revision slot (`2.0.1-r0`,
+`2.0.1-r1`, ...). Earlier `1.4.5` releases dropped the leading `1.` and shipped
+as `4.5.N`.
 
-LearnHouse dev builds share a version, so each entry also names the pinned
-upstream commit on its own line under the heading.
+Each entry also names the pinned upstream commit on its own line under the
+heading.
 
 ## Unreleased
+
+LearnHouse 2.0.1 at learnhouse/learnhouse@ef160e5
+
+### Changed
+
+- Updated upstream LearnHouse from `1.4.5` dev (`57abad4`) to stable `2.0.1`
+  (`ef160e5`, including the `2.0.0` and `2.0.1` releases and their database
+  migrations).
+- Restacked the Kinescope and OIDC SSO patch series onto `2.0.1`, keeping
+  upstream's `OSS_BLOCKED_FEATURES` additions (`analytics`, `custom_domains`)
+  and regenerating the SDK OpenAPI schemas.
+- Switched our release tags from `4.5.N` to `<upstream>-rN` (`2.0.1-r0`, plus
+  moving `2.0.1`, `2.0`, `2`, `rolling` container tags).
+- Matched upstream `2.0.1`'s toolchain pins (`bun 1.4.5`, `node 26.15.0`).
+
+## 4.5.5 - 2026-11-28
 
 LearnHouse 1.4.5 at learnhouse/learnhouse@57abad4 (dev)
 

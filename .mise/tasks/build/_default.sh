@@ -3,7 +3,7 @@
 #MISE description="Build the image of the assembled tree and run its structure tests"
 #MISE dir="{{config_root}}"
 #MISE depends=["build:context"]
-#USAGE arg "[patch]" default="0" help="Our release slot: the N in 4.5.N"
+#USAGE arg "[patch]" default="0" help="Our revision slot: the N in 2.0.1-rN"
 set -Eeuo pipefail
 
 # shellcheck source=../../lib.sh
